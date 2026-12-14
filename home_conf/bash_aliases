@@ -16,7 +16,6 @@ alias up_ccstatusline='npm install -g @cometix/ccline'
 alias up_chromedevtools='npm i -g chrome-devtools-mcp@latest'
 #alias up_auggie='npm install -g @augmentcode/auggie@latest'
 alias up_dbhub='npm install -g @bytebase/dbhub'
-#alias up_gemini='npm install -g @google/gemini-cli'
 alias up_fc='npm install -g @sammysnake/fast-context-mcp'
 alias up_c7='npm install -g @upstash/context7-mcp@latest'
 alias upcliall='up_codex && echo --------- && up_claude \
@@ -29,35 +28,17 @@ alias upcliall='up_codex && echo --------- && up_claude \
 
 # Fix aliases not available when using sudo
 # https://askubuntu.com/questions/22037/aliases-not-available-when-using-sudo
-alias sudo='sudo '
+#alias sudo='sudo '
 
-if [[ `uname -r` == *microsoft* ]]; then
-	#alias apt-get="apt-get -o Acquire::http::proxy=\"socks5h://127.0.0.1:10808/\""
-	#alias apt="apt -o Acquire::http::proxy=\"socks5h://127.0.0.1:10808/\""
-    :
-elif [[ `uname -n` == *gsh-ubuntu*  ]]; then
-	alias apt-get="apt-get -o Acquire::http::proxy=\"socks5h://10.192.174.125:10808/\""
-	alias apt="apt -o Acquire::http::proxy=\"socks5h://10.192.174.125:10808/\""
-	#export http_proxy=http://gsh:http-password@10.192.174.125:10810/
-	#export https_proxy=$http_proxy
-	export ALL_PROXY=socks5h://10.192.174.125:10808
-	export all_proxy=$ALL_PROXY
-	#export ALL_PROXY=http://gsh:http-password@10.192.174.125:10810/
-	#export all_proxy=$ALL_PROXY
-elif [[ `uname -n` == *sdr-30*  ]]; then
-	#export ALL_PROXY=socks5h://192.168.56.1:10808
-	#export all_proxy=$ALL_PROXY
-    export NO_PROXY=localhost,127.0.0.1,::1
-    export no_proxy=$NO_PROXY
-elif [[ `uname -n` == *sdr-86*  ]]; then
-#	alias apt-get="apt-get -o Acquire::http::proxy=\"socks5h://192.168.1.25:10808/\""
-#	alias apt="apt -o Acquire::http::proxy=\"socks5h://192.168.1.25:10808/\""
-#	export ALL_PROXY=socks5h://127.0.0.1:9000
-#	export all_proxy=$ALL_PROXY
-#   export NO_PROXY=localhost,127.0.0.1,::1
-#   export no_proxy=$NO_PROXY
-    :
-fi
+export http_proxy="http://192.168.0.29:10808"
+export https_proxy="http://192.168.0.29:10808"
+export all_proxy="socks5://192.168.0.29:10808"
+# 建议同时设置大写环境变量，兼容部分老旧程序
+export HTTP_PROXY=$http_proxy
+export HTTPS_PROXY=$https_proxy
+export ALL_PROXY=$all_proxy
+# 排除本地回环与内网地址，避免内网请求走代理
+export no_proxy="localhost,127.0.0.1,::1,192.168.0.0/16,10.0.0.0/8"
 
 if [[ ! "${PATH}" == *${HOME}/opt/bin* ]]; then
 	export PATH="${HOME}/opt/bin:${PATH}"
@@ -118,7 +99,7 @@ fi
 
 # For dirdev
 # curl -sfL https://direnv.net/install.sh | bash
-eval "$($HOME/.local/bin/direnv hook bash)"
+#eval "$($HOME/.local/bin/direnv hook bash)"
 
 # For mise
 # curl https://mise.run | sh
